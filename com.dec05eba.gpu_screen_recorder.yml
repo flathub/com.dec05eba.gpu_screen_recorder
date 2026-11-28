@@ -27,6 +27,8 @@ finish-args:
 cleanup:
   - /include
   - /lib/pkgconfig
+  - /lib/gpu-screen-recorder/ffmpeg/include
+  - /lib/gpu-screen-recorder/ffmpeg/lib/pkgconfig
   - /lib/libdrm.a
   - /lib/libdrm_intel.a
   - /share/gtk-doc
@@ -95,9 +97,9 @@ modules:
     disabled: false
     buildsystem: simple
     build-commands:
-      - meson setup build
-      - meson configure --prefix=$FLATPAK_DEST --buildtype=release -Dcapabilities=false
-        -Dsystemd=false -Dnvidia_suspend_fix=false -Dffmpeg_static=true -Dstrip=true build
+      - meson setup --prefix=$FLATPAK_DEST --libdir=lib --buildtype=release -Dcapabilities=false
+        -Dsystemd=false -Dnvidia_suspend_fix=false -Dffmpeg_shared=true -Dffmpeg_decoding=true
+        -Dstrip=true build
       - ninja -C build install
       - gcc kms/server/kms_server.c -o gsr-kms-server $FLATPAK_DEST/lib/libdrm.a -I$FLATPAK_DEST/include/libdrm
         $GSR_KMS_SERVER_OPTS
@@ -110,8 +112,8 @@ modules:
           -DNDEBUG -static -static-libgcc -fno-link-libatomic
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1550.f97d1e3.tar.gz
-        sha512: 4579f57495b0ba00da36813b44161f27eb31cbe60374dda94f488082516c78ea78a1c87fc4d7b35ed92b22dbf169426c870512f80b620c059d0f5bf8ac72c6a4
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1560.4003060.tar.gz
+        sha512: 3ab76292cad989b41efd2cf3253cc64f057b603d015b21feffa9a83e4947f80453b163bc0398bbb8d6cb6c5066179694bb3ad8060b08db26175669939412f89f
         strip-components: 0
       - type: file
         url: https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz
@@ -148,6 +150,26 @@ modules:
         sha256: 6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224
         dest: subprojects/packagecache
         dest-filename: x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2
+      - type: file
+        url: https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/dav1d-1.5.4.tar.xz
+        sha256: 686616b7c69eb88d44459391ab25cac13b6647a3b288835c5784e71c1514a5c5
+        dest: subprojects/packagecache
+        dest-filename: dav1d-1.5.4.tar.xz
+      - type: file
+        url: https://downloads.videolan.org/pub/videolan/x265/x265_4.2.tar.gz
+        sha256: 40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210
+        dest: subprojects/packagecache
+        dest-filename: x265_4.2.tar.gz
+      - type: file
+        url: https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.bz2
+        sha256: 9223ce06e6172ad41357ed23b3b00f036e03794b86b0e20ea9ccb3f648b8955d
+        dest: subprojects/packagecache
+        dest-filename: SVT-AV1-v4.3.0.tar.bz2
+      - type: file
+        url: https://github.com/webmproject/libvpx/archive/refs/tags/v1.17.0.tar.gz
+        sha256: 1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a
+        dest: subprojects/packagecache
+        dest-filename: libvpx-1.17.0.tar.gz
   - name: gpu-screen-recorder-gtk
     buildsystem: simple
     build-commands:
@@ -185,8 +207,8 @@ modules:
       - update-desktop-database -q "$FLATPAK_DEST/share/applications"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-gtk.git.r518.4362e68.tar.gz
-        sha512: ac93360e2e83bf62336ac55ebe765e75d4aa97c9495cc51a2e3dc4e5217acf8b4621892fd4b56a40d37a5a393afeae734f24b937b1abb85d086653f5647bdd17
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-gtk.git.r519.0de1761.tar.gz
+        sha512: fc77c3dc9c1f32d6a8d6b2b39de4614fcdc77931b5e9acdf911a4ee1b138bace866a0419a69bba39de55484aa45a15652b0f6aae8126775ce0a29320a596e46d
         strip-components: 0
 
   - name: gpu-screen-recorder-appdata
@@ -195,16 +217,15 @@ modules:
       - install -Dm644 com.dec05eba.gpu_screen_recorder.appdata.xml "$FLATPAK_DEST/share/metainfo/com.dec05eba.gpu_screen_recorder.appdata.xml"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r51.1eef237.tar.gz
-        sha512: a4034aed688ecfdeb7586b496398538be948e0b121c75ed6b9bd3f465b35d506deadbbd2b09cd394d898fdb09b82a5f92a0262c2dd329a68845276f57f5fdcc0
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r52.771bd92.tar.gz
+        sha512: b00f4751483dd03fde4230e408475cfde345db5d70ba8e2e0ea1e6650927b88f6f3ec0dc8cc4e898002e57eded1dfbc8295a85b98b4488b035e9262367fb8692
         strip-components: 0
 
   - name: gpu-screen-recorder-ui
     buildsystem: simple
     build-commands:
-      - meson setup build
-      - meson configure --prefix=$FLATPAK_DEST --buildtype=release -Dstrip=true -Ddesktop-files=false
-        -Dcapabilities=false build
+      - meson setup --prefix=$FLATPAK_DEST --libdir=lib --buildtype=release -Dstrip=true
+        -Ddesktop-files=false -Dcapabilities=false build
       - ninja -C build install
       - /usr/lib/sdk/ziglang/zig cc -target "$(uname -m)"-linux-musl tools/gsr-global-hotkeys/*.c
         -O2 -g0 -s -fstack-protector-all -o gsr-global-hotkeys
@@ -221,8 +242,8 @@ modules:
       - strip "$FLATPAK_DEST/bin/gsr-wayland-bridge"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r784.69a8aee.tar.gz
-        sha512: 36e79fe1e95b10f9f95bc8991a4035caa38f35d816df62e53e6d0fa5b4f0a6585c929499f7e66e18236118bcb488b101c32d075d55a966d5b8f372c4337200e7
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r830.ee3bc7a.tar.gz
+        sha512: 1a033f8054b7517ba1a41112183fd55cee406b81b2234059dedd7642b923e848d0337ef1d8ec6378d711902b00c6331388f2e79480b6d8b8bc73fe2af518f791
         strip-components: 0
 
   - name: gpu-screen-recorder-notification
@@ -232,6 +253,6 @@ modules:
       - -Dstrip=true
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-notification.git.r122.cc79133.tar.gz
-        sha512: dc52be14256b92c3ddf45095fb3d6115713b0d101afe4a2671bb669be5629b2d5ddee187a48fc000b710cc14a0e064cfeebfa243cb0e9daaebe0a5249ca51fd4
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-notification.git.r124.51d09d0.tar.gz
+        sha512: 36ec32f341023735a36833dc01cb6a9c2d90b9464235ed48b7378de4f06dc6429659d3c94d619c5624a59d973b56b234e908e9d3bc6455c75df51deac67fb0b3
         strip-components: 0
