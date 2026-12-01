@@ -97,6 +97,8 @@ modules:
     disabled: false
     buildsystem: simple
     build-commands:
+      # We build ffmpeg from source with a patch to support older nvidia GPUs (gtx 1080 and older) while also supporting
+      # newer nvenc features (such as AV1). Upstream ffmpeg doesn't support this.
       - meson setup --prefix=$FLATPAK_DEST --libdir=lib --buildtype=release -Dcapabilities=false
         -Dsystemd=false -Dnvidia_suspend_fix=false -Dffmpeg_shared=true -Dffmpeg_decoding=true
         -Dstrip=true build
@@ -112,8 +114,8 @@ modules:
           -DNDEBUG -static -static-libgcc -fno-link-libatomic
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1560.4003060.tar.gz
-        sha512: 3ab76292cad989b41efd2cf3253cc64f057b603d015b21feffa9a83e4947f80453b163bc0398bbb8d6cb6c5066179694bb3ad8060b08db26175669939412f89f
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1564.663efa8.tar.gz
+        sha512: 753567698b9fd07595ee435ce3e3458afb6f8e978eb0c7254165963c9d0a177d7aa54483ee7e05050f3e7fe58b5abb335597a3968d34125dadba60abba5805d3
         strip-components: 0
       - type: file
         url: https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz
@@ -242,8 +244,8 @@ modules:
       - strip "$FLATPAK_DEST/bin/gsr-wayland-bridge"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r830.ee3bc7a.tar.gz
-        sha512: 1a033f8054b7517ba1a41112183fd55cee406b81b2234059dedd7642b923e848d0337ef1d8ec6378d711902b00c6331388f2e79480b6d8b8bc73fe2af518f791
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r846.a37ddc3.tar.gz
+        sha512: d77662ec67935d56717be203644328ea2c1b786974702b4efdbc8e84cefb49fef8a2fa3f355e0116d34333b796d5fb1cbc23ddc600a1d45ca48259c38d03238c
         strip-components: 0
 
   - name: gpu-screen-recorder-notification
@@ -253,6 +255,6 @@ modules:
       - -Dstrip=true
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-notification.git.r124.51d09d0.tar.gz
-        sha512: 36ec32f341023735a36833dc01cb6a9c2d90b9464235ed48b7378de4f06dc6429659d3c94d619c5624a59d973b56b234e908e9d3bc6455c75df51deac67fb0b3
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-notification.git.r127.0397920.tar.gz
+        sha512: 3da01ccbf78d3dd19334048aad7c697e99977c795d0cdb1aa8b4bece0f5dac241e90b44c995c85b733173ed37aeac621d5d14db935a07a1f3be8d7e1077da89e
         strip-components: 0
