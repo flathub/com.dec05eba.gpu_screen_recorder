@@ -114,8 +114,8 @@ modules:
           -DNDEBUG -static -static-libgcc -fno-link-libatomic
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1565.1fcc54a.tar.gz
-        sha512: 3a29d6af1038dd581dddcdb86e312719058e4219b9bfc7485a2a81a7c4e474dbcfbb572b8090dbd75729a4c583671cfee09ce0c0bf4e9337109f33c918e9cb9f
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1566.b8633f7.tar.gz
+        sha512: 82e27a9dcc34e41ec3dafe66851306e61dfc57986394220ff7b90de37c17d7b3f601343ca9f6b75ba3f46ac28f4555b8706403da65191d9c512ee1dfd66e8487
         strip-components: 0
       - type: file
         url: https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz
@@ -219,8 +219,8 @@ modules:
       - install -Dm644 com.dec05eba.gpu_screen_recorder.appdata.xml "$FLATPAK_DEST/share/metainfo/com.dec05eba.gpu_screen_recorder.appdata.xml"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r52.771bd92.tar.gz
-        sha512: b00f4751483dd03fde4230e408475cfde345db5d70ba8e2e0ea1e6650927b88f6f3ec0dc8cc4e898002e57eded1dfbc8295a85b98b4488b035e9262367fb8692
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r53.a0c186d.tar.gz
+        sha512: b192b2c1d1b6f438bae8f0cbe615ed94b5c830244a677f68e0a96a36a021aa19f7a8e365c5581622dddaf58ba2ed4f37ce07fbb31ca35977231018e5c94a3964
         strip-components: 0
 
   - name: gpu-screen-recorder-ui
@@ -244,8 +244,8 @@ modules:
       - strip "$FLATPAK_DEST/bin/gsr-wayland-bridge"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r880.4cee05e.tar.gz
-        sha512: a105fa449cc219394e084ce28746a277e43f1f8467fd859ec9b8fb25250da966e6af8a0249e8d2564934fcacee070c4ea05a1d7df24a60e23af3a7b452c04246
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r886.951b555.tar.gz
+        sha512: 1677fbc59c66bc424ce208a6a1c0bcb5434604aad2e9e905b9a4561fa59bcda051d00c52f40b38eb8b83c28d194eff2a146702ef32e9c98fe53abd67914aa8b9
         strip-components: 0
 
   - name: gpu-screen-recorder-notification
@@ -255,6 +255,6 @@ modules:
       - -Dstrip=true
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-notification.git.r127.0397920.tar.gz
-        sha512: 3da01ccbf78d3dd19334048aad7c697e99977c795d0cdb1aa8b4bece0f5dac241e90b44c995c85b733173ed37aeac621d5d14db935a07a1f3be8d7e1077da89e
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-notification.git.r129.51b9d8f.tar.gz
+        sha512: 9a83085e717b560029e98a397025aed79628acc3d73e1756253f68184d6269da71955582a4d3c60076f01ad2ec7419285090c975a051462f630a1284eaccec48
         strip-components: 0
