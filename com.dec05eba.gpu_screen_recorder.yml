@@ -7,8 +7,9 @@ sdk-extensions:
 command: gpu-screen-recorder-gtk
 separate-locales: false
 finish-args:
-  # Only dri and input devices are needed, but device doesn't seem supported input yet? need all instead
-  - --device=all
+  - --device=dri
+  - --device=input
+  - --device-if=all:!has-input-device
   - --filesystem=host
   - --filesystem=xdg-run/pipewire-0
   - --share=ipc
@@ -114,8 +115,8 @@ modules:
           -DNDEBUG -static -static-libgcc -fno-link-libatomic
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1570.fc2cf15.tar.gz
-        sha512: a0318a43b400598715c4de91a357709adb631915333f35e2229e7570a7bd9d169c02244e5977096d7ddfbc42334a6657eae31fbfee88863a58d4f3030a3620bd
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1581.b54d244.tar.gz
+        sha512: 6b2c7a07933a9411ad13a4293b295fd6c754c52cd943530d237a925cb29644a832e6e384461bb90ea4a2e42b9b13b0fd41ce712471ef8c6ac89de03555a18d33
         strip-components: 0
       - type: file
         url: https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz
@@ -219,8 +220,8 @@ modules:
       - install -Dm644 com.dec05eba.gpu_screen_recorder.appdata.xml "$FLATPAK_DEST/share/metainfo/com.dec05eba.gpu_screen_recorder.appdata.xml"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r53.a0c186d.tar.gz
-        sha512: b192b2c1d1b6f438bae8f0cbe615ed94b5c830244a677f68e0a96a36a021aa19f7a8e365c5581622dddaf58ba2ed4f37ce07fbb31ca35977231018e5c94a3964
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r54.e2ca2f6.tar.gz
+        sha512: 306d073bd7969f2317472cdae5ba1fd75eb0a1d348bdac5e3809048e7037211412d5391f3725b98e2718e96ea96fe498b7fc2090f5f930f8ae8bb4fd11f7f26a
         strip-components: 0
 
   - name: gpu-screen-recorder-ui
@@ -244,8 +245,8 @@ modules:
       - strip "$FLATPAK_DEST/bin/gsr-wayland-bridge"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r894.4cf6bff.tar.gz
-        sha512: 6e1c12502eaa71817be52c54b42e0dfc9da8fa9dffa5acadff9d298a7083b0dd0a961727db9b2f1000dcb92b9030a73088b3feb63cb84e7600eb84e21faa0082
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r945.cc5aa37.tar.gz
+        sha512: 92b1b7c37c36ff373c5b253dfdca5a7678afcee3053c8daaf7fedd9fd534ef4aadbaf39d747e12372cd8ff9719e73536e6dcb89bfb208e738d63ba94d6d00023
         strip-components: 0
 
   - name: gpu-screen-recorder-notification
