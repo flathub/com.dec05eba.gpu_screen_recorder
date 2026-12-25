@@ -245,8 +245,8 @@ modules:
       - strip "$FLATPAK_DEST/bin/gsr-wayland-bridge"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r945.cc5aa37.tar.gz
-        sha512: 92b1b7c37c36ff373c5b253dfdca5a7678afcee3053c8daaf7fedd9fd534ef4aadbaf39d747e12372cd8ff9719e73536e6dcb89bfb208e738d63ba94d6d00023
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r947.b749677.tar.gz
+        sha512: 579af76e51b192bf67fd04bd7692e9c138d8f4fc353443d5a81c6373cd49c52846f89a293c2c919e690b385007c7ca69ed73364c8e85492d479618ef15cb75ce
         strip-components: 0
 
   - name: gpu-screen-recorder-notification
