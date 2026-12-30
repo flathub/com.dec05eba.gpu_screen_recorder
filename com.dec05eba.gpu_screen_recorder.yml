@@ -115,49 +115,49 @@ modules:
           -DNDEBUG -static -static-libgcc -fno-link-libatomic
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1581.b54d244.tar.gz
-        sha512: 6b2c7a07933a9411ad13a4293b295fd6c754c52cd943530d237a925cb29644a832e6e384461bb90ea4a2e42b9b13b0fd41ce712471ef8c6ac89de03555a18d33
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1600.951b2a7.tar.gz
+        sha512: dafde69a50d649671c0739b36ddd294aa562927de008c069be2c979c5ac7317b2afe6400ec73af1932133d0defa75148a53e9a445c371e09c79326ce3e2f98f2
         strip-components: 0
       - type: file
-        url: https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz
-        sha256: 7f607a00dd0d28a729d5a4811205812eef01cf6ef6155025febb6f36a9062d52
+        url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+        sha256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
         dest: subprojects/packagecache
-        dest-filename: ffmpeg-9.0.tar.xz
+        dest-filename: ffmpeg-9.1.tar.xz
       - type: file
-        url: https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz
-        sha256: 3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb
+        url: https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz
+        sha256: 9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
         dest: subprojects/packagecache
-        dest-filename: lame-4.0.tar.gz
+        dest-filename: lame-4.1.tar.gz
       - type: file
-        url: https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2
-        sha256: a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6
+        url: https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.8/mbedtls-3.6.8.tar.bz2
+        sha256: bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
         dest: subprojects/packagecache
-        dest-filename: mbedtls-3.6.7.tar.bz2
+        dest-filename: mbedtls-3.6.8.tar.bz2
       - type: file
-        url: https://github.com/FFmpeg/nv-codec-headers/archive/refs/tags/n13.0.19.0.tar.gz
-        sha256: 86d15d1a7c0ac73a0eafdfc57bebfeba7da8264595bf531cf4d8db1c22940116
+        url: https://github.com/FFmpeg/nv-codec-headers/archive/refs/tags/n13.1.15.0.tar.gz
+        sha256: 2255bc74d038b95aa4be30f5f66322c2176acbdb90ada1851db6993536fbeaf7
         dest: subprojects/packagecache
-        dest-filename: nv-codec-headers-13.0.19.0.tar.gz
+        dest-filename: nv-codec-headers-13.1.15.0.tar.gz
       - type: file
         url: https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
         sha256: 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
         dest: subprojects/packagecache
         dest-filename: opus-1.6.1.tar.gz
       - type: file
-        url: https://github.com/Haivision/srt/archive/refs/tags/v1.5.6.tar.gz
-        sha256: 2c4980c2c4cfd142d21b829d939dc51db9c6628af5967fff62fd7290769569c7
+        url: https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.tar.gz
+        sha256: 017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b
         dest: subprojects/packagecache
-        dest-filename: srt-1.5.6.tar.gz
+        dest-filename: srt-1.5.7.tar.gz
       - type: file
         url: https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2
         sha256: 6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224
         dest: subprojects/packagecache
         dest-filename: x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2
       - type: file
-        url: https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/dav1d-1.5.4.tar.xz
-        sha256: 686616b7c69eb88d44459391ab25cac13b6647a3b288835c5784e71c1514a5c5
+        url: https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz
+        sha256: ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e
         dest: subprojects/packagecache
-        dest-filename: dav1d-1.5.4.tar.xz
+        dest-filename: dav1d-1.5.5.tar.xz
       - type: file
         url: https://downloads.videolan.org/pub/videolan/x265/x265_4.2.tar.gz
         sha256: 40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210
@@ -220,8 +220,8 @@ modules:
       - install -Dm644 com.dec05eba.gpu_screen_recorder.appdata.xml "$FLATPAK_DEST/share/metainfo/com.dec05eba.gpu_screen_recorder.appdata.xml"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r54.e2ca2f6.tar.gz
-        sha512: 306d073bd7969f2317472cdae5ba1fd75eb0a1d348bdac5e3809048e7037211412d5391f3725b98e2718e96ea96fe498b7fc2090f5f930f8ae8bb4fd11f7f26a
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-appdata.git.r55.8af794e.tar.gz
+        sha512: 675042ae70373bd05ce74fb81a2f5e499e360f3d16c877148605bc6636af6ebd0404b5db5ed207cd020b7e6301c4c72f50396e1c096afc53e327ca0a9ec1ec0e
         strip-components: 0
 
   - name: gpu-screen-recorder-ui
@@ -245,8 +245,8 @@ modules:
       - strip "$FLATPAK_DEST/bin/gsr-wayland-bridge"
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r947.b749677.tar.gz
-        sha512: 579af76e51b192bf67fd04bd7692e9c138d8f4fc353443d5a81c6373cd49c52846f89a293c2c919e690b385007c7ca69ed73364c8e85492d479618ef15cb75ce
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r973.d739dab.tar.gz
+        sha512: 5984c5a66945cef658922df76d022a5ac936abd5aab1e83e04b38f524a72266b3dccd98740195738474cdcaf6b8716573ae0f5fee4365fb9295e2c9484a98482
         strip-components: 0
 
   - name: gpu-screen-recorder-notification
