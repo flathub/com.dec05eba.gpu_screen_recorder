@@ -115,8 +115,8 @@ modules:
           -DNDEBUG -static -static-libgcc -fno-link-libatomic
     sources:
       - type: archive
-        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1600.951b2a7.tar.gz
-        sha512: dafde69a50d649671c0739b36ddd294aa562927de008c069be2c979c5ac7317b2afe6400ec73af1932133d0defa75148a53e9a445c371e09c79326ce3e2f98f2
+        url: https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1603.48946a0.tar.gz
+        sha512: a7602cd8afbf877456c5c9aa6ec1011e638823c818bb10ea413638c0e8fc65a313b32d30803568c08575f1a491b49dd1a54da91e2c57ea64e44c6c04dcac2c9a
         strip-components: 0
       - type: file
         url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
